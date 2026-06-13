@@ -14,6 +14,10 @@ Window {
     visible: false
     color: "transparent"
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
+    minimumWidth: 360
+    minimumHeight: 450
+    maximumWidth: 360
+    maximumHeight: 450
 
     property bool isCreatingNew: false
     property bool hasUnsavedChanges: false
@@ -90,9 +94,7 @@ Window {
         id: background
         anchors.fill: parent
         color: bgDark
-        radius: 20
-        border.color: "#33ffffff"
-        border.width: 1
+        radius: 0
         clip: true
 
         StackLayout {
@@ -109,17 +111,17 @@ Window {
                 ColumnLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.margins: 25
-                    spacing: 20
+                    Layout.margins: 15
+                    spacing: 12
 
                     Item {
-                        Layout.fillWidth: true; Layout.preferredHeight: 50; Layout.topMargin: 20; Layout.leftMargin: 20; Layout.rightMargin: 20
+                        Layout.fillWidth: true; Layout.preferredHeight: 35
                         TextField {
                             id: searchBar
                             anchors.fill: parent
                             placeholderText: "Search... (Ctrl+N)"
                             placeholderTextColor: "#90ffffff"
-                            font.pixelSize: 18; color: textMain
+                            font.pixelSize: 15; color: textMain
                             focus: true; selectByMouse: true
                             background: Rectangle {
                                 color: "transparent"
@@ -135,8 +137,7 @@ Window {
                     ListView {
                         id: listView
                         Layout.fillWidth: true; Layout.fillHeight: true
-                        Layout.leftMargin: 20; Layout.rightMargin: 20
-                        clip: true; spacing: 8; model: notesModel; currentIndex: 0
+                        clip: true; spacing: 4; model: notesModel; currentIndex: 0
                         delegate: Rectangle {
                             width: listView.width; height: 45; radius: 10
                             color: ListView.isCurrentItem ? overlay : "transparent"
@@ -148,7 +149,7 @@ Window {
                                 Rectangle { width: 3; height: 20; radius: 2; color: accent; visible: ListView.isCurrentItem }
                                 Text {
                                     text: model.title; color: ListView.isCurrentItem ? textMain : textDim
-                                    font.pixelSize: 14; font.bold: ListView.isCurrentItem; elide: Text.ElideRight; Layout.fillWidth: true
+                                    font.pixelSize: 13; font.bold: ListView.isCurrentItem; elide: Text.ElideRight; Layout.fillWidth: true
                                 }
                             }
                             MouseArea { anchors.fill: parent; hoverEnabled: true; onEntered: listView.currentIndex = index; onClicked: root.openExistingNote(model.title, model.body) }
@@ -186,13 +187,13 @@ Window {
                 ColumnLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.margins: 25
-                    spacing: 10
+                    Layout.margins: 15
+                    spacing: 12
 
                     TextField {
                         id: editorTitle
                         placeholderText: "Title"; placeholderTextColor: "#50ffffff"
-                        text: "Note Title"; color: accent; font.pixelSize: 22; font.bold: true
+                        text: "Note Title"; color: accent; font.pixelSize: 18; font.bold: true
                         background: null; Layout.fillWidth: true
 
                         onTextEdited: root.hasUnsavedChanges = true
@@ -213,8 +214,10 @@ Window {
 
                         TextArea {
                             id: editorBody
-                            placeholderText: "Type your note here..."; color: textMain
-                            font.pixelSize: 14; font.family: "Monospace"; wrapMode: Text.Wrap
+                            placeholderText: "Type your note here..."
+                            placeholderTextColor: "#50ffffff"
+                            color: textMain
+                            font.pixelSize: 13; font.family: "Monospace"; wrapMode: Text.Wrap
                             selectionColor: accent; selectedTextColor: "#000000"
                             background: Rectangle { color: "transparent" }
 
